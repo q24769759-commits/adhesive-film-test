@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="膠膜試驗方法與觀察項目：外觀、氣泡、手感、阻燃性能及久放變化。">
+  <meta name="theme-color" content="#0d3f52">
+  <title>膠膜試驗｜材料評估</title>
+  <style>
+    :root {
+      --ink: #18313b;
+      --muted: #60727a;
+      --navy: #0d3f52;
+      --blue: #176b7a;
+      --green: #4d8a69;
+      --line: #dce7e7;
+      --paper: #ffffff;
+      --wash: #f3f7f6;
+      --soft-green: #eaf4ed;
+      --shadow: 0 18px 55px rgba(15, 52, 64, .12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #edf3f2;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: rgba(13, 63, 82, .93);
+      color: white;
+      backdrop-filter: blur(16px);
+    }
+    .nav-inner {
+      width: min(1140px, calc(100% - 36px));
+      min-height: 62px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; }
+    .nav-links a { color: rgba(255,255,255,.78); text-decoration: none; }
+    .nav-links a:hover { color: white; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 82% 10%, rgba(113,176,134,.5), transparent 28%),
+        linear-gradient(135deg, #0b3447 0%, #10566a 57%, #267461 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -150px;
+      bottom: -250px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.03), 0 0 0 110px rgba(255,255,255,.025);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, calc(100% - 36px));
+      margin: auto;
+      padding: 92px 0 88px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 72px;
+      align-items: end;
+    }
+    .kicker {
+      margin: 0 0 15px;
+      color: #9dd7bd;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(44px, 7vw, 76px); line-height: 1.08; letter-spacing: .08em; }
+    .hero-copy { max-width: 660px; margin: 24px 0 0; color: rgba(255,255,255,.78); font-size: 18px; }
+    .hero-meta {
+      padding: 24px 26px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 18px 50px rgba(0,0,0,.12);
+    }
+    .hero-meta span { display: block; color: #9dd7bd; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    .hero-meta strong { display: block; margin-top: 3px; font-size: 19px; }
+    .hero-meta div + div { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.13); }
+
+    main { width: min(1140px, calc(100% - 36px)); margin: -28px auto 70px; position: relative; z-index: 2; }
+    section { scroll-margin-top: 86px; }
+    .card {
+      border: 1px solid rgba(15,69,82,.09);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .summary {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 46px;
+      align-items: start;
+    }
+    .section-label { margin: 0 0 10px; color: var(--green); font-size: 12px; font-weight: 900; letter-spacing: .14em; }
+    h2 { margin: 0; color: var(--navy); font-size: clamp(27px, 3vw, 38px); line-height: 1.3; }
+    .summary-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 26px; }
+    .summary-list li { position: relative; padding-left: 23px; }
+    .summary-list li::before { content: ""; position: absolute; left: 0; top: .76em; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+    .section-head { margin: 76px 0 26px; display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+    .section-head p { max-width: 560px; margin: 0; color: var(--muted); }
+    .method {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+    }
+    .method-copy { padding: 42px; }
+    .specs { margin: 28px 0 0; display: grid; gap: 18px; }
+    .spec { padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+    .spec:last-child { border: 0; padding-bottom: 0; }
+    .spec small { display: block; color: var(--muted); font-weight: 700; }
+    .spec strong { display: block; margin-top: 3px; color: var(--navy); font-size: 18px; }
+    .method-visual { min-height: 450px; padding: 30px; display: grid; place-items: center; background: linear-gradient(145deg, #edf4f3, #f9fbfa); }
+    .method-visual img { width: 100%; border-radius: 16px; box-shadow: 0 12px 34px rgba(17,64,75,.13); }
+    .note { margin-top: 25px; padding: 18px 20px; border-left: 4px solid var(--green); border-radius: 0 12px 12px 0; background: var(--soft-green); color: #35554a; }
+
+    .traits { display: grid; gap: 24px; }
+    .trait-card { overflow: hidden; display: grid; grid-template-columns: 340px 1fr; }
+    .trait-copy { padding: 36px; }
+    .trait-no { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--navy); color: white; font-weight: 900; }
+    .trait-card h3 { margin: 18px 0 10px; color: var(--navy); font-size: 25px; }
+    .trait-card p { margin: 0; color: var(--muted); }
+    .trait-image { min-height: 300px; display: grid; place-items: center; padding: 25px; background: #f5f8f7; }
+    .trait-image img { width: 100%; max-height: 470px; object-fit: contain; border-radius: 14px; }
+    .trait-card.reverse { grid-template-columns: 1fr 340px; }
+    .trait-card.reverse .trait-copy { order: 2; }
+    .trait-card.reverse .trait-image { order: 1; }
+
+    .flame-card { overflow: hidden; }
+    .flame-card .trait-copy { display: grid; grid-template-columns: 60px 1fr; gap: 20px; align-items: start; }
+    .flame-card .trait-copy h3 { margin-top: 0; }
+    .flame-card .trait-image { min-height: 0; }
+    .result {
+      margin: 0 36px 36px;
+      padding: 20px 22px;
+      border: 1px solid #cfe4d5;
+      border-radius: 14px;
+      background: var(--soft-green);
+      color: #2d5941;
+      font-weight: 700;
+    }
+    .result span { color: var(--green); font-size: 12px; letter-spacing: .12em; }
+
+    .month-card { padding: 38px; display: grid; grid-template-columns: 60px 1fr; gap: 22px; }
+    .month-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 25px; }
+    .month-card p { margin: 0; color: var(--muted); }
+    .checks { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .checks li { padding: 7px 12px; border-radius: 999px; background: var(--wash); color: #45616a; font-size: 14px; font-weight: 700; }
+
+    footer { padding: 34px 18px; background: var(--navy); color: rgba(255,255,255,.64); text-align: center; font-size: 13px; }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hero-inner { padding: 68px 0 64px; grid-template-columns: 1fr; gap: 32px; }
+      .hero-copy { font-size: 16px; }
+      main { margin-top: -18px; }
+      .summary, .method, .trait-card, .trait-card.reverse { grid-template-columns: 1fr; }
+      .summary { padding: 27px; gap: 24px; }
+      .summary-list { grid-template-columns: 1fr; }
+      .method-copy, .trait-copy { padding: 28px; }
+      .method-visual { min-height: 0; padding: 18px; }
+      .section-head { margin-top: 55px; display: block; }
+      .section-head p { margin-top: 12px; }
+      .trait-card.reverse .trait-copy { order: 1; }
+      .trait-card.reverse .trait-image { order: 2; }
+      .trait-image { min-height: 0; padding: 18px; }
+      .flame-card .trait-copy, .month-card { grid-template-columns: 46px 1fr; gap: 14px; }
+      .result { margin: 0 20px 24px; }
+      .month-card { padding: 28px; }
+    }
+
+    @media print {
+      .nav { display: none; }
+      body { background: white; }
+      .hero-inner, main { width: 92%; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">膠膜試驗</a>
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#purpose">試驗目的</a>
+        <a href="#method">試驗方法</a>
+        <a href="#properties">膠膜特性</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <p class="kicker">Material Evaluation · Internal Reference</p>
+        <h1>膠膜試驗</h1>
+        <p class="hero-copy">針對膠本身進行比較，從熟成後外觀、氣泡、手感、阻燃性能，到長時間放置後的變化，建立一致的觀察方式。</p>
+      </div>
+      <aside class="hero-meta" aria-label="試驗摘要">
+        <div><span>試片尺寸</span><strong>150 × 65 × 2.5 mm</strong></div>
+        <div><span>熟成條件</span><strong>室溫靜置 24 小時</strong></div>
+        <div><span>觀察面向</span><strong>5 項膠膜特性</strong></div>
+      </aside>
+    </div>
+  </div>
+
+  <main>
+    <section class="summary card" id="purpose">
+      <div>
+        <p class="section-label">01 · PURPOSE</p>
+        <h2>試驗目的</h2>
+      </div>
+      <ul class="summary-list">
+        <li>膠熟成後的顏色與透明度</li>
+        <li>氣泡產生情形</li>
+        <li>熟成狀態、軟硬度與延展性</li>
+        <li>阻燃性能</li>
+        <li>久放後是否變色或脆化</li>
+      </ul>
+    </section>
+
+    <section id="method">
+      <div class="section-head">
+        <div><p class="section-label">02 · METHOD</p><h2>試驗方法</h2></div>
+        <p>使用自製矽膠模具製作膠膜，控制倒膠與熟成條件，使不同膠種可在相近條件下比較。</p>
+      </div>
+      <div class="method card">
+        <div class="method-copy">
+          <div class="specs">
+            <div class="spec"><small>模具</small><strong>自製矽膠模具</strong></div>
+            <div class="spec"><small>凹槽尺寸</small><strong>150 × 65 × 2.5 mm</strong></div>
+            <div class="spec"><small>操作方式</small><strong>倒入膠液，室溫靜置 24 小時後取出</strong></div>
+          </div>
+          <div class="note">因表面張力影響，成品膠膜中央厚度約 0.5～1.5 mm，邊緣厚度會略高於中間。</div>
+        </div>
+        <div class="method-visual"><img src="assets/method.png" alt="膠膜模具尺寸及三步驟操作方式"></div>
+      </div>
+    </section>
+
+    <section id="properties">
+      <div class="section-head">
+        <div><p class="section-label">03 · PROPERTIES</p><h2>膠膜特性</h2></div>
+        <p>依五個面向觀察並比較不同膠膜的熟成表現。</p>
+      </div>
+      <div class="traits">
+        <article class="trait-card card">
+          <div class="trait-copy">
+            <div class="trait-no">01</div>
+            <h3>外觀與透明度</h3>
+            <p>觀察熟成後膠膜的顏色、透明度，以及是否會影響褙膠後半成品的顏色。</p>
+            <h3>氣泡狀態</h3>
+            <p>觀察是否產生氣泡，並比較氣泡的密集度與大小。</p>
+          </div>
+          <div class="trait-image"><img src="assets/appearance.png" alt="五種膠膜熟成後的外觀與氣泡比較"></div>
+        </article>
+
+        <article class="trait-card reverse card">
+          <div class="trait-copy">
+            <div class="trait-no">03</div>
+            <h3>手感與延展性</h3>
+            <p>比較膠膜的軟硬與延展性，並評估褙膠後對帶子手感的影響。</p>
+          </div>
+          <div class="trait-image"><img src="assets/touch.png" alt="較軟黏與較硬乾爽的膠膜狀態比較"></div>
+        </article>
+
+        <article class="flame-card card">
+          <div class="trait-copy">
+            <div class="trait-no">04</div>
+            <div><h3>功能性（阻燃）</h3><p>觀察阻燃膠的狀態，並比較點燃及離火後的阻燃效果。</p></div>
+          </div>
+          <div class="trait-image"><img src="assets/flame.png" alt="一般膠與阻燃膠的燃燒表現比較"></div>
+          <p class="result"><span>觀察重點</span><br>一般膠點燃後離火仍持續燃燒；阻燃膠離火後會熄滅，不持續燃燒。</p>
+        </article>
+
+        <article class="month-card card">
+          <div class="trait-no">05</div>
+          <div>
+            <h3>放置室內一個月後的變化</h3>
+            <p>觀察顏色是否變黃、手感是否改變，並確認帶子褙膠後久放是否產生綁紗、撕裂強度或手感問題。</p>
+            <ul class="checks"><li>顏色變黃</li><li>手感變化</li><li>綁紗</li><li>撕裂強度</li><li>脆化</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>膠膜試驗 · 內部材料評估資料</footer>
+</body>
+</html>
